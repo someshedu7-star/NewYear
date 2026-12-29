@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f2b">
+<title>A Year of Us ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--bg:#160f2b;--pink:#ff9fca;--gold:#ffd99b;--cream:#fff4f6}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--cream);background:radial-gradient(ellipse at 20% 10%,#57345e 0,transparent 38%),radial-gradient(ellipse at 90% 85%,#33265e 0,transparent 40%),var(--bg)}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.5)}}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--gold));width:0;z-index:10;transition:width .5s}
+.deck{height:100dvh;position:relative}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:58px 24px 92px;opacity:0;transform:translateY(24px) scale(.985);pointer-events:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.content{width:min(100%,620px);text-align:center;margin:auto}
+.kicker{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+h1{font-size:clamp(38px,11vw,72px);line-height:1.02;font-weight:500;margin:0 0 22px;color:#fff3f8;text-shadow:0 0 28px #ff9fca55}
+h2{font-size:clamp(28px,7.5vw,46px);line-height:1.12;font-weight:500;margin:0 0 22px;color:#ffe2ee}
+p{font-size:clamp(17px,4.4vw,21px);line-height:1.72;color:#f5e8f1;margin:0 auto 15px;max-width:560px}
+.small{font:12px/1.6 system-ui,sans-serif;color:#d7c2d8;letter-spacing:.5px}
+.em{color:var(--pink)}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.heart{font-size:34px;display:block;margin:0 0 22px;filter:drop-shadow(0 0 16px #ff91c7)}
+.quote{font-style:italic;color:#ffe1ec}
+.bottom{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;z-index:12}
+.nav{border:1px solid #ffffff35;background:#ffffff12;color:white;border-radius:30px;padding:12px 19px;font:13px system-ui;backdrop-filter:blur(12px);cursor:pointer}
+.nav:active{transform:scale(.96)}
+#next{position:relative;overflow:hidden;border-color:#ffb6d766;background:linear-gradient(115deg,#ff8fc5aa,#a879d9aa,#ffb6d7aa);box-shadow:0 0 18px #ff8fc555;animation:nextPulse 2.2s ease-in-out infinite}
+#next:after{content:'';position:absolute;top:-60%;left:-45%;width:35%;height:220%;background:#ffffff55;transform:rotate(25deg);animation:buttonShine 3.4s ease-in-out infinite}
+@keyframes nextPulse{50%{box-shadow:0 0 28px #ff8fc599,0 0 48px #a879d955;transform:translateY(-2px)}}
+@keyframes buttonShine{0%,35%{left:-50%}75%,100%{left:130%}}
+.content{animation:contentRise .8s both}
+.slide:not(.active) .content{animation:none}
+@keyframes contentRise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.slide.active .heart{animation:heartBeat 2.4s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.1)}56%{transform:scale(1)}}
+.slide.active .rule{animation:ruleGlow 2.8s ease-in-out infinite}
+@keyframes ruleGlow{50%{box-shadow:0 0 18px 3px #ffd99b88;width:85px}}
+.slide.active h1,.slide.active h2{animation:titleReveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes titleReveal{from{opacity:0;letter-spacing:2px;transform:translateY(12px)}to{opacity:1;letter-spacing:0;transform:none}}
+
+.counter{font:11px system-ui;color:#e5cfe0;min-width:48px;text-align:center}
+.top-tools{position:fixed;top:17px;right:16px;z-index:12;display:flex;gap:8px}
+.tool{border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:22px;padding:9px 12px;font:11px system-ui;backdrop-filter:blur(10px)}
+.spark{color:var(--gold)}
+.final h1{font-size:clamp(42px,13vw,84px)}
+@media(min-width:700px){.slide{padding-left:10vw;padding-right:10vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.floatie{position:fixed;z-index:2;top:-12vh;pointer-events:none;user-select:none;animation:fall linear forwards;filter:drop-shadow(0 3px 8px #ff8fc566)}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg) scale(.7);opacity:0}10%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.15);opacity:0}}
+
+</style>
+</head>
+<body>
+<div id="progress"></div><div id="stars"></div><div id="shower" aria-hidden="true"></div>
+<div class="top-tools">
+  <button class="tool" id="musicBtn" type="button">♫ Play music</button>
+  <button class="tool" id="soundInfo" type="button" aria-label="Music help">?</button>
+</div>
+<audio id="bgMusic" loop preload="none"><source src="love y.mp3" type="audio/mpeg"></audio>
+<main class="deck" id="deck">
+<section class="slide active"><div class="content"><div class="kicker">Please, before anything else…</div><span class="heart">💌 🥹 💗</span><h1>Read everything carefully.</h1><div class="rule"></div><p>Not quickly. Not while scrolling through other things. Give these words a little time, because every chapter holds something I genuinely wanted you to know.</p><p class="quote">Some things are easier to write than to say out loud.</p><p class="small">When you're ready, tap Next. This little journey is for you. 🌷</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">Chapter 02 · The beginning</div><h2>To my favourite human</h2><p>I don't think I say it enough, but thank you. Thank you for being the person I could talk to, laugh with, be silly around, and count on.</p><p>Some people enter a year as just another name in our contacts. Somehow, you became one of its most meaningful parts.</p><span class="heart">♡</span></div></section>
+<section class="slide"><div class="content"><div class="kicker">Before the months begin</div><h2>Not every page was pretty</h2><p>And I don't want to pretend that it was. We had our misunderstandings, our quiet phases, our moments of being upset, and times when neither of us knew what to say.</p><p>But a friendship isn't meaningful because it never gets difficult. Sometimes it means choosing patience, listening again, and remembering why the person matters even when the moment feels messy.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">The chapters between the chats</div><h2>Those silent days, too</h2><p>There were times when replies took longer, when conversations faded for a while, and when it felt like we were both somewhere inside our own worlds.</p><p>Maybe we both needed space. Maybe we didn't know how to explain what we were feeling. I won't turn those moments into blame. I just want you to know that even in the silence, this friendship still mattered to me.</p><p class="quote">A pause in a conversation doesn't have to erase everything good that came before it.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">The little fights</div><h2>We weren't perfect. We were real.</h2><p>We may have misunderstood each other, said things badly, or let a small issue become bigger than it needed to be. If I ever made you feel unheard, unimportant, or hurt, I'm genuinely sorry.</p><p>I know I have things to learn, too. I don't expect us to agree on everything. I just hope we keep choosing honesty and kindness when things get difficult.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">And still…</div><h2>Here we are.</h2><p>After the laughs and the awkward silences, after the easy days and the complicated ones, we still have a friendship worth appreciating.</p><p>Not because we handled every moment perfectly, but because we kept finding our way back to understanding. That means something to me.</p><span class="heart">🫶🏻</span></div></section>
+<section class="slide"><div class="content"><div class="kicker">January</div><h2>A fresh page</h2><p>January arrived with a whole year waiting ahead of us. We had no idea what moments it would bring, what we'd learn, or how many little memories would quietly become important.</p><p>Looking back now, I'm glad this story had you in it from the start.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">February</div><h2>The little things</h2><p>Not every memory needs a grand occasion. Sometimes it's a random conversation, a silly joke, a message at just the right time, or simply knowing someone is there.</p><p>Those little things have a way of becoming the biggest things.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">March</div><h2>Our own little world</h2><p>Every friendship has its own language: the jokes only two people understand, the random topics, the unexpected laughter, and the moments that make no sense to anyone else.</p><p>I'm grateful we got to build a little world of our own.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">April</div><h2>Even ordinary days</h2><p>You made ordinary days feel less ordinary. A simple chat could change the mood of an entire day, and a small check-in could mean more than you probably realised.</p><p>Thank you for every bit of that warmth.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">May</div><h2>Growing through it</h2><p>As the months passed, life kept moving—with its busy days, surprises, and moments we couldn't plan. Through it all, I'm thankful for the comfort of having you as my bestie.</p><p>Friendship isn't about having a perfect year. It's about making the imperfect one feel a little easier.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">June</div><h2>A quiet kind of gratitude</h2><p>Sometimes we get so used to someone's presence that we forget to say how much it matters. So here's me saying it clearly: your time, care, patience, and kindness never went unnoticed.</p><p class="quote">I appreciate you. More than these pages can explain.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">July · A month I'll remember</div><h2>When I wasn't okay</h2><p>July was different. I was unwell, and things felt uncertain and difficult. But in the middle of all that, I learned something I won't forget.</p><p>You were worried about me. You even cried for me.</p><p>That touched a part of my heart I don't know how to put into words.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">July · What it meant</div><h2>You made me feel I mattered</h2><p>That moment made me realise that I was not just another person in someone's day. I mattered to someone. My well-being mattered to you.</p><p>And when I was going through a hard time, knowing that someone cared so genuinely gave me a kind of comfort I will always remember.</p><p class="quote">Thank you for caring about me, especially when I couldn't be my usual self.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">July · A promise of gratitude</div><h2>I remember your care</h2><p>I may not be able to return every kindness in the exact same way, and I may not always find the perfect words. But please know that your concern meant a lot to me.</p><p>I hope you never doubt that your kindness makes a difference. It certainly made one in my life.</p><span class="heart">♡</span></div></section>
+<section class="slide"><div class="content"><div class="kicker">August · Something I regret</div><h2>Your birthday…</h2><p>There's one thing I still wish had happened differently. Your birthday came in August, and I couldn't wish you the way you deserved.</p><p>I was ill and admitted, and I missed that special day. I felt bad that I couldn't be there with my wishes when I wanted to celebrate you.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">August · Please know this</div><h2>I didn't forget your importance</h2><p>I'm sorry my wishes didn't reach you on the day itself. It wasn't because you were any less important. I was dealing with my health, and the timing simply wasn't in my hands.</p><p>You deserved a lovely birthday, a day full of happiness, and all the appreciation in the world. I hope you felt celebrated.</p><p class="quote">A late wish can never measure how much someone matters.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">September</div><h2>Finding our rhythm again</h2><p>September came, and the year kept unfolding. There were new days, new conversations, and more chances to make memories.</p><p>I'm thankful that our friendship continued to be a part of the story—not because every day was perfect, but because the bond mattered.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">October · My birthday</div><h2>Then came my day…</h2><p>October brought my birthday, and you made it feel so special. Your wish wasn't just a routine “happy birthday”. You wrote me a big paragraph, and I could feel the thought and emotion behind every word.</p><p>I read it, and it stayed with me.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">October · Your words</div><h2>I felt every word</h2><p>That paragraph reminded me how lucky I am to have someone who takes the time to make another person feel valued. It wasn't about how long the message was—it was about the heart behind it.</p><p>You made me feel remembered, appreciated, and genuinely important on my birthday.</p><p class="quote">I hope you know that your words became one of my favourite birthday gifts.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">November</div><h2>Memories worth keeping</h2><p>By November, the year was beginning to feel like a collection of moments I wanted to keep. Some made me laugh, some made me think, and some reminded me how much a good friend can mean.</p><p>Thank you for being part of those memories.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">December</div><h2>And now, here we are</h2><p>December is almost over. A new year is waiting just around the corner, but before this one becomes a memory, I wanted to tell you something properly.</p><p>I'm genuinely grateful that this year gave me a bestie like you.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">A little thank-you</div><h2>For all the versions of me</h2><p>Thank you for the laughs, the talks, the concern, the patience, the birthday paragraph, and the moments when you simply showed up.</p><p>Thank you for accepting my silly side and for caring during the difficult parts too.</p><p>You don't have to do anything extraordinary to matter. Your presence itself has meant a lot.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">One thing I hope you remember</div><h2>You are appreciated</h2><p>When life gets busy, when days feel heavy, or when you wonder whether the little things you do matter—please remember that they do.</p><p>Your kindness reaches people. Your friendship is valuable. And I hope the coming year gives you countless reasons to smile.</p><span class="heart">✧</span></div></section>
+<section class="slide"><div class="content"><div class="kicker">A wish for your new year</div><h2>May your year be beautiful</h2><p>May you find happiness in unexpected places, confidence in yourself, success in what you work for, and people who care for you as sincerely as you deserve.</p><p>May you laugh more, worry less, try new things, and never forget how special your own story is.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">And for our friendship</div><h2>Let's make more memories</h2><p>I hope we keep sharing random conversations, silly jokes, honest talks, celebrations, and all the little moments that make a friendship ours.</p><p>Let's keep supporting each other, respecting each other's space, and cheering for one another through whatever the new year brings.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">Before the final page</div><h2>If I could say it in one line…</h2><p class="quote">This year wasn't perfect, but having you as my bestie was one of its sweetest parts.</p><div class="rule"></div><p>Thank you for being there. Thank you for being you. And thank you for giving me memories I'll carry into the next year.</p></div></section>
+<section class="slide"><div class="content"><div class="kicker">One last thing, from my heart</div><h2>If you remember only one page…</h2><p>Please remember that you made a difference in my year. Your concern in July, the birthday wish in October, the ordinary chats, the laughter, and even the lessons from our difficult moments—they all became part of a story I value.</p><p>I can't promise every day of the next year will be easy. But I can promise to keep trying to be a thoughtful friend, to listen better, and to appreciate the people who matter.</p><p class="quote">Thank you for being one of the people who made this year feel less ordinary. 💗</p></div></section>
+<section class="slide final"><div class="content"><div class="kicker">A new chapter begins</div><span class="heart">✦ ♡ ✦</span><h1>Happy New Year!</h1><p>May this year be kinder, brighter, happier, and full of beautiful moments for you.</p><p>And I hope we get another year of being besties: more random conversations, more laughter, more memories, and even the courage to talk things through when life gets messy. No pressure to be perfect—just keep being honest, kind, and yourself.</p><div class="rule"></div><h2 style="font-size:clamp(25px,7vw,38px)">Here's to another year of us. 💞</h2><p class="quote">P.S. Don't get too used to these compliments… okay, maybe do. 😉</p><p class="small">With lots of appreciation, always.</p></div></section>
+</main>
+<div class="bottom">
+<button class="nav" id="prev" type="button">← Back</button>
+<span class="counter" id="counter">01 / 24</span>
+<button class="nav" id="next" type="button">Next →</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let index=0;
+const counter=document.getElementById('counter');
+const progress=document.getElementById('progress');
+function showerBurst(count=18){
+ const shower=document.getElementById('shower');
+ const symbols=['💗','💕','💖','🌸','🌷','💐','✨','❤️','🩷','🥹','🫶🏻','🌹'];
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span');el.className='floatie';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=(Math.random()*100)+'vw';
+  el.style.fontSize=(16+Math.random()*19)+'px';
+  el.style.animationDuration=(4.5+Math.random()*4)+'s';
+  el.style.setProperty('--drift',((Math.random()-.5)*150)+'px');
+  el.style.setProperty('--spin',((Math.random()-.5)*520)+'deg');
+  shower.appendChild(el);setTimeout(()=>el.remove(),9000);
+ }
+}
+function show(n){
+ index=Math.max(0,Math.min(slides.length-1,n));
+ showerBurst(index===0||index===slides.length-1?28:10);
+ slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+ counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ progress.style.width=((index+1)/slides.length*100)+'%';
+ document.getElementById('prev').style.opacity=index===0?'.35':'1';
+ document.getElementById('next').textContent=index===slides.length-1?'Replay ↻':'Next →';
+}
+document.getElementById('next').addEventListener('click',()=>show(index===slides.length-1?0:index+1));
+document.getElementById('prev').addEventListener('click',()=>show(index-1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft')show(index-1)});
+let startX=0,startY=0;
+document.getElementById('deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+document.getElementById('deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)show(index+(dx<0?1:-1))},{passive:true});
+const audio=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();musicBtn.textContent='♫ Pause music'}else{audio.pause();musicBtn.textContent='♫ Play music'}}catch(e){alert('Add the file “love y.mp3” in the same folder as this HTML file, then tap Play music again.')}});
+document.getElementById('soundInfo').addEventListener('click',()=>alert('To add background music, place your MP3 in the same folder as this HTML file and name it exactly: love y.mp3. Tap “Play music” to start.'));
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';stars.appendChild(s)}
+show(0);
+setInterval(()=>showerBurst(3),2600);
+</script>
+</body>
+</html>
