@@ -64,7 +64,7 @@ p{font-size:clamp(17px,4.4vw,21px);line-height:1.72;color:#f5e8f1;margin:0 auto 
   <button class="tool" id="musicBtn" type="button">♫ Play music</button>
   <button class="tool" id="soundInfo" type="button" aria-label="Music help">?</button>
 </div>
-<audio id="bgMusic" loop preload="none"><source src="love y.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop preload="none"><source src="abc.mp3" type="audio/mpeg"></audio>
 <main class="deck" id="deck">
 <section class="slide active"><div class="content"><div class="kicker">Please, before anything else…</div><span class="heart">💌 🥹 💗</span><h1>Read everything carefully.</h1><div class="rule"></div><p>Not quickly. Not while scrolling through other things. Give these words a little time, because every chapter holds something I genuinely wanted you to know.</p><p class="quote">Some things are easier to write than to say out loud.</p><p class="small">When you're ready, tap Next. This little journey is for you. 🌷</p></div></section>
 <section class="slide"><div class="content"><div class="kicker">Chapter 02 · The beginning</div><h2>To my favourite human</h2><p>I don't think I say it enough, but thank you. Thank you for being the person I could talk to, laugh with, be silly around, and count on.</p><p>Some people enter a year as just another name in our contacts. Somehow, you became one of its most meaningful parts.</p><span class="heart">♡</span></div></section>
@@ -136,8 +136,8 @@ let startX=0,startY=0;
 document.getElementById('deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
 document.getElementById('deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)show(index+(dx<0?1:-1))},{passive:true});
 const audio=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();musicBtn.textContent='♫ Pause music'}else{audio.pause();musicBtn.textContent='♫ Play music'}}catch(e){alert('Add the file “love y.mp3” in the same folder as this HTML file, then tap Play music again.')}});
-document.getElementById('soundInfo').addEventListener('click',()=>alert('To add background music, place your MP3 in the same folder as this HTML file and name it exactly: love y.mp3. Tap “Play music” to start.'));
+musicBtn.addEventListener('click',async()=>{try{if(audio.paused){await audio.play();musicBtn.textContent='♫ Pause music'}else{audio.pause();musicBtn.textContent='♫ Play music'}}catch(e){alert('Add the file “abc.mp3” in the same folder as this HTML file, then tap Play music again.')}});
+document.getElementById('soundInfo').addEventListener('click',()=>alert('To add background music, place your MP3 in the same folder as this HTML file and name it exactly: abc.mp3. Tap “Play music” to start.'));
 const stars=document.getElementById('stars');
 for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';stars.appendChild(s)}
 show(0);
